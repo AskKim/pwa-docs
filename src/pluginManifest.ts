@@ -25,7 +25,9 @@ export const PLUGIN_MANIFEST: PluginPackageManifest = Object.freeze({
   kind: 'panel',
   title: 'PWA Documentation & Help Guides Viewer Plugin',
   defaultStatus: 'hidden',
-  hostDependencies: Object.freeze([]),
+  hostDependencies: Object.freeze([
+    '@utils/useAccessibleDialog',
+  ]),
   sourceFileCount: 1,
   sourceFiles: Object.freeze([
     'src/components/HelpDocumentationModal.tsx',
