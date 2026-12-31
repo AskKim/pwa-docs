@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pwa-docs",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": false,
   "description": "Generic offline-PWA in-app help documentation modal viewer shell for React/TypeScript PWAs.",
   "license": "AGPL-3.0-or-later",
@@ -24,6 +24,10 @@
     "./manifest": {
       "types": "./dist/pluginManifest.d.ts",
       "import": "./dist/pluginManifest.js"
+    },
+    "./HelpDocumentationModal": {
+      "types": "./src/plugin/src/components/HelpDocumentationModal.tsx",
+      "import": "./src/plugin/src/components/HelpDocumentationModal.tsx"
     },
     "./source/*": "./src/plugin/*"
   },

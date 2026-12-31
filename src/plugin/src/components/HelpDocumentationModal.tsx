@@ -11,10 +11,8 @@
  * Pedigree/species content lives in `@askkim/pedigree-docs`.
  */
 
+import { useEffect, type MouseEvent, type RefObject } from 'react';
 import { BookOpen, X } from 'lucide-react';
-
-import { useAccessibleDialog } from '@utils/useAccessibleDialog';
-import { DialogShell } from './DialogShell';
 
 export interface HelpDocEntry {
   readonly id: string;
@@ -24,6 +22,7 @@ export interface HelpDocEntry {
 
 export interface HelpDocumentationModalProps {
   onClose: () => void;
+  dialogRef?: RefObject<HTMLDivElement | null>;
   title?: string;
   subtitle?: string;
   notice?: string;
@@ -40,6 +39,7 @@ export const DOCS_SECTION_NOTICE =
 
 export function HelpDocumentationModal({
   onClose,
+  dialogRef,
   title = 'Documentation & Guides',
   subtitle = 'In-app guides for everyday workflows.',
   notice = DOCS_SECTION_NOTICE,
@@ -49,16 +49,30 @@ export function HelpDocumentationModal({
   closeAriaLabel = 'Close documentation and guides',
   guides = [],
 }: HelpDocumentationModalProps) {
-  const modalRef = useAccessibleDialog({
-    isOpen: true,
-    onClose,
-  });
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) {
+      onClose();
+    }
+  };
 
   return (
-    <DialogShell
-      dialogRef={modalRef}
-      onBackdropDismiss={onClose}
-      ariaLabelledBy="help-docs-modal-title"
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      tabIndex={-1}
+      onClick={handleBackdropClick}
+      aria-labelledby="help-docs-modal-title"
       className="fixed inset-0 kb-overlay z-(--z-modal) bg-black/60 backdrop-blur-xs flex items-center justify-center"
     >
       <div className="bg-[var(--workspace-surface)] border border-[var(--workspace-border)] rounded-2xl w-full max-w-2xl flex flex-col overflow-hidden focus:outline-none">
@@ -115,6 +129,6 @@ export function HelpDocumentationModal({
           </button>
         </div>
       </div>
-    </DialogShell>
+    </div>
   );
 }

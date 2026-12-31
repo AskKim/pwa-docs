@@ -20,14 +20,12 @@ export interface PluginPackageManifest {
 
 export const PLUGIN_MANIFEST: PluginPackageManifest = Object.freeze({
   packageName: '@askkim/pwa-docs',
-  version: '0.1.0-alpha.1',
+  version: '0.1.0-alpha.2',
   moduleId: 'pwa-docs',
   kind: 'panel',
   title: 'PWA Documentation & Help Guides Viewer Plugin',
   defaultStatus: 'hidden',
-  hostDependencies: Object.freeze([
-    '@utils/useAccessibleDialog',
-  ]),
+  hostDependencies: Object.freeze([]),
   sourceFileCount: 1,
   sourceFiles: Object.freeze([
     'src/components/HelpDocumentationModal.tsx',
